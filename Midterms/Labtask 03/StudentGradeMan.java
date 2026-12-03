@@ -1,6 +1,8 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
-public class StudentGradeMan
-{
+
+public class StudentGradeMan {
+
     public static float getAverage(float a, float b, float c) {
         return (a + b + c) / 3;
     }
@@ -39,8 +41,12 @@ public class StudentGradeMan
                     result = "2.50";
                 } else if (gradeavg >= 70) {
                     result = "2.00";
-                } else {
+                } else if (gradeavg >= 65) {
+                    result = "1.50";
+                } else if (gradeavg >= 60) {
                     result = "1.00";
+                } else {
+                    result = "0.00";
                 }
                 break;
             default:
@@ -50,45 +56,66 @@ public class StudentGradeMan
     }
 
     public static void displayResult(float a, float b, float c, char choice) {
-        float avg = getAverage(a, b, c);
+        // Round once so the printed average and the grade always agree
+        float avg = Math.round(getAverage(a, b, c) * 100) / 100f;
         String equiv = getEquiv(choice, avg);
 
         System.out.printf("Average is                  : %.2f\n", avg);
         if (choice == 'L' || choice == 'l') {
             System.out.println("Letter Grade is             : " + equiv);
-        } else if (choice == 'N' || choice == 'n') {
-            System.out.println("Numeric grade is            : " + equiv);
         } else {
-            System.out.println("Invalid choice. Please enter L or N.");
+            System.out.println("Numeric grade is            : " + equiv);
         }
         System.out.println("Remarks                     : " + getRemark(avg));
+    }
+
+    // Keeps asking until the user types a number from 0 to 100
+    public static float readGrade(Scanner sc, String label) {
+        while (true) {
+            System.out.print(label);
+            try {
+                float g = sc.nextFloat();
+                sc.nextLine();
+                if (g >= 0 && g <= 100) {
+                    return g;
+                }
+                System.out.println("Invalid grade! Enter a value from 0 to 100.");
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input! Please enter numbers only.");
+                sc.nextLine();
+            }
+        }
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("---------------------------------------------------------");
-        System.out.println("Sample Output: ");
-        System.out.println("---------------------------------------------------------");
-        System.out.print("Student Number        :");
+        System.out.print("Student Number        : ");
         String num = sc.nextLine();
-        System.out.print("Student Name          :");
+        System.out.print("Student Name          : ");
         String name = sc.nextLine();
-        System.out.print("Course                :");
+        System.out.print("Course                : ");
         String course = sc.nextLine();
-        System.out.print("Year Level            :");
+        System.out.print("Year Level            : ");
         String year = sc.nextLine();
 
         System.out.println("---------------------------------------------------------");
         System.out.println("Enter Grades: ");
-        System.out.print("Grade 1               : ");
-        float a = sc.nextFloat();
-        System.out.print("Grade 2               : ");
-        float b = sc.nextFloat();
-        System.out.print("Grade 3               : ");
-        float c = sc.nextFloat();
+        float a = readGrade(sc, "Grade 1               : ");
+        float b = readGrade(sc, "Grade 2               : ");
+        float c = readGrade(sc, "Grade 3               : ");
         System.out.println("---------------------------------------------------------");
-        System.out.print("Display Letter Grade or Numeric Grade? [L|N]: ");
-        char choice = sc.next().charAt(0);
+
+        char choice;
+        do {
+            System.out.print("Display Letter Grade or Numeric Grade? [L|N]: ");
+            String input = sc.nextLine().trim();
+            choice = input.isEmpty() ? ' ' : input.charAt(0);
+            if ("LlNn".indexOf(choice) == -1) {
+                System.out.println("Invalid choice. Please enter L or N.");
+            }
+        } while ("LlNn".indexOf(choice) == -1);
+
         System.out.println();
         System.out.println();
         System.out.println("---------------------------------------------------------");
@@ -97,5 +124,7 @@ public class StudentGradeMan
         System.out.println("---------------------------------------------------------");
         displayResult(a, b, c, choice);
         System.out.println("---------------------------------------------------------");
+
+        sc.close();
     }
 }
