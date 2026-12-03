@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 import MyPackage.MyClass;
 
+//Responsible for the user interface and menu options
 public class App {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -22,7 +23,7 @@ public class App {
 
             try {
                 choice = sc.nextInt();
-
+                // Call the appropriate method based on user choice.
                 switch (choice) {
                     case 1:
                         System.out.print("Enter temperature in Celsius: ");
@@ -60,12 +61,14 @@ public class App {
                     default:
                         System.out.println("Invalid choice! Please enter a number between 0-5.");
                 }
+            // Handle invalid inputs.
             } catch (InputMismatchException e) {
                 System.out.println("Invalid input! Please enter numbers only.");
                 sc.nextLine();
                 choice = -1;
             }
             System.out.println();
+        // Loop until the user chooses to exit.
         } while (choice != 0);
 
         sc.close();
