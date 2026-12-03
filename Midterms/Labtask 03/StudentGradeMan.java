@@ -1,4 +1,3 @@
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class StudentGradeMan {
@@ -73,14 +72,14 @@ public class StudentGradeMan {
     public static float readGrade(Scanner sc, String label) {
         while (true) {
             System.out.print(label);
-            try {
+            if (sc.hasNextFloat()) {
                 float g = sc.nextFloat();
                 sc.nextLine();
                 if (g >= 0 && g <= 100) {
                     return g;
                 }
                 System.out.println("Invalid grade! Enter a value from 0 to 100.");
-            } catch (InputMismatchException e) {
+            } else {
                 System.out.println("Invalid input! Please enter numbers only.");
                 sc.nextLine();
             }
